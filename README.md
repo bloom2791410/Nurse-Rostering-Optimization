@@ -1,83 +1,83 @@
-# Nurse-Rostering-Optimization
-Nurse scheduling optimization using Mixed-Integer Linear Programming (MILP), Python and PuLP.
 # Nurse Rostering Optimization using MILP
 
 ## 1. Project Overview
 
-This project focuses on solving the Nurse Rostering Problem (NRP), a scheduling optimization problem that assigns nurses to shifts while considering staffing requirements and scheduling constraints.
+This project addresses the Nurse Rostering Problem (NRP), a discrete optimization problem that assigns nurses to shifts while satisfying staffing requirements and scheduling constraints.
 
-The objective is to develop an optimization model that produces a feasible and balanced nurse schedule while minimizing staffing shortages.
+The objective is to formulate and solve a Mixed-Integer Linear Programming (MILP) model to generate feasible nurse schedules and minimize staffing shortages.
 
 **Role:** Team Leader  
-**Project type:** Discrete Optimization
+**Project Type:** Discrete Optimization
 
 ## 2. Problem Description
 
-The scheduling problem considers:
+The project considers nurse scheduling under different planning periods.
 
+The benchmark instances include:
+
+- Instance3: 14-day scheduling period.
+- Instance7: 28-day scheduling period.
 - 20 nurses.
-- 14 scheduling days.
-- 3 shift types: Morning, Afternoon, and Night.
+- Three shift types: Morning, Afternoon, and Night.
 
-The model determines which nurse should work on each shift while satisfying the defined scheduling constraints.
+The model considers staffing demand and scheduling rules related to shift assignments, working time, rest days, and weekends.
 
 ## 3. Methodology
 
-The problem is formulated as a Mixed-Integer Linear Programming (MILP) model.
+The problem is formulated as a Mixed-Integer Linear Programming model.
 
-Main components include:
+The main components include:
 
 - Binary decision variables for nurse-shift assignments.
-- An objective function for minimizing staffing shortages.
-- Constraints representing staffing requirements and scheduling rules.
+- An objective function that minimizes staffing shortages.
+- Constraints for staffing demand and scheduling requirements.
+- Optimization using the HiGHS solver.
 
 ## 4. Technologies
 
 - Python
 - PuLP 3.3.2
-- CBC Solver
+- HiGHS Solver (`highspy`)
 - Pandas
 - NumPy
 - Matplotlib
 
 ## 5. Experimental Results
 
-The optimization model was solved using the CBC solver.
+The model was evaluated on two benchmark instances.
 
-Key results:
+| Metric | Instance3 | Instance7 |
+|---|---:|---:|
+| Number of variables | 964 | 1,928 |
+| Number of constraints | 2,272 | 4,804 |
+| Objective value | 1.002 | 1.817 |
+| Solving time | 8.39 seconds | 344.60 seconds |
+| Staffing coverage | 93.51% | 95.24% |
+| Staffing shortage | 10 | 17 |
+| Overstaffing | 0 | 2 |
 
-- The solver found an optimal solution for the formulated model.
-- Approximately 93.51% of staffing demand was satisfied.
-- 10 staffing assignments remained unfilled.
-- No shift assignments exceeded the required staffing demand.
-
-These results demonstrate how mathematical optimization can support nurse scheduling under practical resource constraints.
+The results show that the optimization model can generate nurse schedules while satisfying the modeled constraints and achieving different levels of staffing coverage across the benchmark instances.
 
 ## 6. Project Structure
 
 ```text
 Nurse-Rostering-Optimization/
 ├── README.md
-├── notebooks/
-│   └── nurse_rostering.ipynb
-├── src/
-│   └── optimization_model.py
-├── results/
-│   └── schedule_results.csv
-└── requirements.txt
+└── nurse_rostering_milp.ipynb
 ```
-
-*The structure above is the planned organization; files will be added when the original project materials are checked.*
 
 ## 7. Team Role
 
 **Team Leader**
 
-Responsible for coordinating team activities, organizing project tasks, and overseeing the development of the optimization project.
+- Coordinated team activities and task assignments.
+- Monitored project progress.
+- Organized and consolidated the project results.
+- Coordinated the preparation of the final report and presentation.
 
 ## 8. Future Improvements
 
-- Improve staffing coverage.
-- Add more realistic scheduling constraints.
+- Improve staffing coverage and reduce shortages.
+- Incorporate additional practical scheduling constraints.
 - Investigate alternative optimization objectives.
-- Improve schedule visualization and result analysis.
+- Improve result visualization and schedule analysis.
